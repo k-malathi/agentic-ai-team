@@ -71,6 +71,10 @@ Checks the written content for accuracy, grammar, clarity, and completeness.
 - Coordinating multiple agents.
 - Automating research, writing, and reviewing tasks.
 
+  ## 📸 Workflow Screenshot
+
+![Agentic AI Team Workflow](agentic-ai-team-workflow.png)
+
 ## 👨‍💻 Final Thoughts
 
 This project helped me understand how multiple AI agents can collaborate instead of depending on a single AI model.
