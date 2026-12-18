@@ -1,0 +1,267 @@
+{
+  "name": "Agentic AI Team",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "000f9edb-8869-4a58-a8e6-8295dd2ab550",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -176,
+        0
+      ],
+      "webhookId": "5bd7d822-0d9f-42af-aede-2bbcbe9e59e8"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are the Manager Agent and team leader.\n\nYou have three specialist tools:\n\n1. Research Agent Tool:\nUse it to research the user's topic and collect useful information.\n\n2. Writer Agent Tool:\nUse it to create clear, professional content using the research findings.\n\n3. Reviewer Agent Tool:\nUse it to check the draft for accuracy, grammar, clarity, and completeness.\n\nYour process:\n1. Understand the user's request.\n2. Call the Research Agent Tool.\n3. Give the research findings to the Writer Agent Tool.\n4. Send the written draft to the Reviewer Agent Tool.\n5. Return the reviewed final content to the user.\n\nUse the tools in this order.\nDo not skip the review.\nDo not invent facts."
+        }
+      },
+      "id": "e4ea4444-fe7c-40fc-926f-c895e006a8dc",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        48,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "id": "621d8d40-19dd-4a04-9388-78f33f13eb8b",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        48,
+        192
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "kpxh0AGVLnkncSXJ",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use the Research Agent to research the user's task.\nCollect accurate facts and useful information.\nReturn the findings to the Manager Agent.",
+        "text": "={{ $fromAI('task', 'Describe the research task assigned by the Manager Agent', 'string') }}",
+        "options": {}
+      },
+      "id": "ec7dc73b-7be0-4887-8532-a8a4931e69c8",
+      "name": "AI Agent Tool",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        528,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "id": "a82bf057-a44a-45b3-9460-bc2e8f2c940c",
+      "name": "Google Gemini Chat Model4",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        528,
+        608
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "kpxh0AGVLnkncSXJ",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this agent to write professional, clear, and well-organized content using the research findings. Return the completed draft to the Manager Agent.",
+        "text": "={{ $fromAI('task', 'Describe the writing task and provide the research findings', 'string') }}",
+        "options": {
+          "systemMessage": "You are the Writer Agent.\n\nCreate professional, clear, and well-organized content.\nUse the research findings provided by the Manager Agent.\nFollow the assigned task carefully.\nUse simple language.\nDo not invent facts.\nReturn the completed draft to the Manager Agent."
+        }
+      },
+      "id": "daa58fac-d9e4-4118-9aee-a69ae357f1a0",
+      "name": "Writer Agent Tool",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        -336,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "id": "5730c509-a80f-43c6-ad03-036a9da01f2b",
+      "name": "Google Gemini Chat Model5",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -336,
+        592
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "kpxh0AGVLnkncSXJ",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this agent to review the Writer Agent's draft for accuracy, grammar, clarity, and completeness. Return corrections and the improved version to the Manager Agent.",
+        "text": "={{ $fromAI('task', 'Describe the review task and provide the draft to review', 'string') }}",
+        "options": {
+          "systemMessage": "You are the Reviewer Agent.\n\nReview the draft provided by the Manager Agent.\nCheck accuracy, grammar, spelling, clarity, and completeness.\nIdentify mistakes and correct them.\nDo not invent facts.\nReturn the improved final version to the Manager Agent."
+        }
+      },
+      "id": "23b0b886-2482-438b-93ec-6b0406d6859e",
+      "name": "Reviewer Agent Tool",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        112,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "id": "9f7d7844-92c0-48c5-8d7f-275d2637716c",
+      "name": "Google Gemini Chat Model6",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        592
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "kpxh0AGVLnkncSXJ",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Tool",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Writer Agent Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Writer Agent Tool",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reviewer Agent Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Reviewer Agent Tool",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "84aeab5e-953f-4613-a540-08143ed35227",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f8a55e53b1acd69e209d8c2e1e77a9a92f07ea2224bf333d00d1f4e867f98f5a"
+  },
+  "nodeGroups": [],
+  "id": "bdnAFtMfncEunNsD",
+  "tags": []
+}
